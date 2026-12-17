@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}بازیابی رمز عبور | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page"><div class="authbox">
+<h1>بازیابی رمز عبور</h1>
+{% if sent %}
+<p class="sub">اگر حسابی با این ایمیل ثبت شده باشد، لینک تعیین رمز جدید برایتان ارسال شد. پوشه اسپم را هم ببینید.</p>
+<a class="btn" href="{% url 'accounts:auth' %}">بازگشت به ورود</a>
+{% else %}
+<p class="sub">ایمیل ثبت‌شده در حساب خود را وارد کنید.</p>
+<form method="post" novalidate>{% csrf_token %}
+<label class="field">ایمیل<input type="email" name="identifier" dir="ltr" required><span class="err">{{ form.identifier.errors.0 }}</span></label>
+<button class="btn" style="width:100%;justify-content:center" type="submit">ارسال لینک بازیابی</button>
+</form>
+{% endif %}
+</div></main>
+{% endblock %}

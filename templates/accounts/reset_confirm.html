@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}رمز عبور جدید | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page"><div class="authbox">
+{% if invalid %}
+<h1>لینک نامعتبر است</h1>
+<p class="sub">این لینک منقضی شده یا قبلاً استفاده شده است.</p>
+<a class="btn" href="{% url 'accounts:reset_request' %}">درخواست لینک جدید</a>
+{% else %}
+<h1>رمز عبور جدید</h1>
+<form method="post" novalidate>{% csrf_token %}
+{% include "partials/form_fields.html" %}
+<button class="btn" style="width:100%;justify-content:center" type="submit">ثبت رمز جدید</button>
+</form>
+{% endif %}
+</div></main>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}خانه‌آرا{% endblock %} | خانه‌آرا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'pages/site.css' %}">
+</head>
+<body>
+  <header class="p-header">
+    <div class="p-wrap p-header-in">
+      <a class="p-logo" href="/">خانه‌آرا</a>
+      <a class="p-back" href="/">‹ بازگشت به فروشگاه</a>
+    </div>
+  </header>
+
+  <main class="p-wrap">
+    {% if messages %}
+      {% for m in messages %}<div class="p-msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "pages/_footer.html" %}
+</body>
+</html>

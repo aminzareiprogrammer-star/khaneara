@@ -1,0 +1,4 @@
+{% for f in form %}
+<label class="field">{{ f.label }}{{ f }}<span class="err">{{ f.errors.0 }}</span></label>
+{% endfor %}
+{% for e in form.non_field_errors %}<span class="err">{{ e }}</span>{% endfor %}

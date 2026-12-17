@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}حساب من | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page">
+<h1 class="ptitle">حساب من</h1>
+<div class="grid2">
+<section class="panel"><h2>اطلاعات شخصی</h2>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<input type="hidden" name="action" value="profile">
+{% include "partials/form_fields.html" with form=forms.profile %}
+<button class="btn" type="submit">ذخیره</button></form></section>
+<section class="panel"><h2>تغییر رمز عبور</h2>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+{% include "partials/form_fields.html" with form=forms.password %}
+<button class="btn" type="submit">تغییر رمز</button></form></section>
+</div>
+<section class="panel" style="margin-top:20px"><h2>آدرس‌های من</h2>
+{% for a in addresses %}
+<div class="li"><div class="grow"><b>{{ a.title|default:a.full_name }}</b>{% if a.is_default %} <span class="status st-paid">پیش‌فرض</span>{% endif %}
+<div class="meta">{{ a.city }}، {{ a.street }} · {{ a.postal_code|fa }} · {{ a.full_name }} · {{ a.mobile|fa }}</div></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ a.pk }}">
+{% if not a.is_default %}<button class="link" name="action" value="address_default">پیش‌فرض کن</button> {% endif %}
+<button class="link" name="action" value="address_delete" onclick="return confirm('حذف شود؟')">حذف</button></form></div>
+{% empty %}<p class="empty">آدرسی ثبت نشده است.</p>{% endfor %}
+<h2 style="margin-top:24px">افزودن آدرس</h2>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="address_add">
+{% include "partials/form_fields.html" with form=forms.address %}
+<button class="btn" type="submit">افزودن آدرس</button></form>
+</section>
+</main>
+{% endblock %}

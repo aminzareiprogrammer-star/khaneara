@@ -1,0 +1,17 @@
+{% extends "pages/base.html" %}
+{% block title %}سوالات متداول{% endblock %}
+{% block content %}
+<section class="p-hero">
+  <h1>سوالات متداول</h1>
+  <p>پاسخ پرسش‌های رایج درباره سفارش، ارسال و پک‌های دکوراسیون.</p>
+</section>
+<div class="faq">
+  {% for q, a in faqs %}
+  <details class="p-card"{% if forloop.first %} open{% endif %}>
+    <summary>{{ q }}</summary>
+    <p>{{ a }}</p>
+  </details>
+  {% endfor %}
+</div>
+<p class="p-note">پاسخ سؤالتان را پیدا نکردید؟ <a href="{% url 'contact' %}">با ما در تماس باشید</a>.</p>
+{% endblock %}

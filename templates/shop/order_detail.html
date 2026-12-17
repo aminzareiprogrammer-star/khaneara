@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}سفارش {{ order.code }} | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page">
+<a class="back" href="{% url 'shop:orders' %}">‹ سفارش‌های من</a>
+<div class="ohead"><h1 class="ptitle">سفارش {{ order.code }}</h1><span class="status st-{{ order.status }}">{{ order.get_status_display }}</span></div>
+<p class="meta">ثبت‌شده در {{ order.created_at|jdatetime }} · {{ order.get_payment_method_display }}{% if order.paid_at %} · پرداخت در {{ order.paid_at|jdatetime }}{% endif %}</p>
+<div class="co" style="margin-top:20px">
+<div class="panel">
+  <h2>اقلام</h2>
+  {% for it in order.items.all %}
+  <div class="li"><div class="mini" style="background:{{ it.color|color_hex }}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-{{ it.icon|default:'sofa' }}"/></svg></div>
+    <div class="grow"><div>{{ it.product_name }}</div><div class="meta">{{ it.seller_name }}{% if it.pack_name %} · {{ it.pack_name }}{% endif %} · {{ it.quantity|fa }} × {{ it.unit_price|toman }}</div></div>
+    <div>{{ it.line_total|toman }}</div></div>
+  {% endfor %}
+  <div class="sum-row"><span>جمع اقلام</span><span>{{ order.subtotal|toman }} تومان</span></div>
+  <div class="sum-row"><span>هزینه ارسال</span><span>{% if order.shipping_cost %}{{ order.shipping_cost|toman }} تومان{% else %}رایگان{% endif %}</span></div>
+  <div class="tot"><span>مبلغ کل</span><span>{{ order.total|toman }} تومان</span></div>
+</div>
+<aside class="panel summary">
+  <h2>تحویل به</h2>
+  <p>{{ order.full_name }} — {{ order.mobile|fa }}</p>
+  <p class="meta">{{ order.city }}، {{ order.street }}<br>کد پستی: {{ order.postal_code|fa }}</p>
+  {% if order.note %}<p class="meta">توضیحات: {{ order.note }}</p>{% endif %}
+  {% if order.can_pay %}<form method="post" action="{% url 'shop:order_pay' order.code %}">{% csrf_token %}<button class="btn" style="width:100%;justify-content:center;margin-top:12px">پرداخت آنلاین</button></form>{% endif %}
+  {% if order.can_cancel %}<form method="post" action="{% url 'shop:order_cancel' order.code %}" onsubmit="return confirm('سفارش لغو شود؟')">{% csrf_token %}<button class="btn ghost danger" style="width:100%;justify-content:center;margin-top:10px">لغو سفارش</button></form>{% endif %}
+</aside>
+</div>
+</main>
+{% endblock %}

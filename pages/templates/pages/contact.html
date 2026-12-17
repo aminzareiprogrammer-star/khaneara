@@ -1,0 +1,24 @@
+{% extends "pages/base.html" %}
+{% block title %}تماس با ما{% endblock %}
+{% block content %}
+<section class="p-hero">
+  <h1>تماس با ما</h1>
+  <p>سؤال یا پیشنهادی دارید؟ پیام بفرستید.</p>
+</section>
+<div class="p-two">
+  <form method="post" class="p-card" novalidate>
+    {% csrf_token %}
+    {% for f in form %}
+    <label class="field">{{ f.label }}{{ f }}
+      {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </label>
+    {% endfor %}
+    <button class="p-btn" type="submit">ارسال پیام</button>
+  </form>
+  <aside class="p-card">
+    <h3>راه‌های ارتباطی</h3>
+    <p class="p-mute">ایمیل: <span dir="ltr">info@example.com</span></p>
+    <p class="p-mute">ساعات پاسخ‌گویی: روزهای کاری</p>
+  </aside>
+</div>
+{% endblock %}

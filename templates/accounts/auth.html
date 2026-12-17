@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ورود / ثبت‌نام | خانه‌آرا{% endblock %}
+{% block content %}
+<section class="wrap" id="auth" data-next="{{ next }}" data-mode="{{ start_mode }}">
+<a class="back" href="{% url 'shop:home' %}">‹ بازگشت به فروشگاه</a>
+<div class="authbox">
+<div class="tabs"><button class="chip" id="aL" aria-pressed="true">ورود</button><button class="chip" id="aS" aria-pressed="false">ثبت‌نام</button></div>
+<form id="fLogin" novalidate>
+<h1>خوش آمدید</h1><p class="sub">برای مشاهده سبد و علاقه‌مندی‌هایتان وارد شوید.</p>
+<label class="field">ایمیل یا شماره موبایل<input type="text" name="id" dir="ltr" autocomplete="username"><span class="err" data-e="id"></span></label>
+<label class="field">رمز عبور<input type="password" name="pw" dir="ltr" autocomplete="current-password"><span class="err" data-e="pw"></span></label>
+<div style="display:flex;justify-content:space-between;margin-bottom:18px"><label class="chk"><input type="checkbox" name="rem"> مرا به خاطر بسپار</label><a class="link" href="{% url 'accounts:reset_request' %}">رمز را فراموش کرده‌اید؟</a></div>
+<span class="err" data-e="__all__"></span>
+<button class="btn" style="width:100%;justify-content:center" type="submit">ورود</button>
+<p class="ok" data-ok></p></form>
+<form id="fSign" novalidate hidden>
+<h1>ساخت حساب</h1><p class="sub">چند ثانیه وقت می‌برد.</p>
+<label class="field">نام و نام خانوادگی<input type="text" name="name" autocomplete="name"><span class="err" data-e="name"></span></label>
+<label class="field">شماره موبایل<input type="tel" name="mobile" dir="ltr" placeholder="09123456789" autocomplete="tel"><span class="err" data-e="mobile"></span></label>
+<label class="field">ایمیل (اختیاری)<input type="email" name="email" dir="ltr" autocomplete="email"><span class="err" data-e="email"></span></label>
+<label class="field">رمز عبور<input type="password" name="pw" dir="ltr" autocomplete="new-password"><span class="err" data-e="pw"></span></label>
+<label class="field">تکرار رمز عبور<input type="password" name="pw2" dir="ltr" autocomplete="new-password"><span class="err" data-e="pw2"></span></label>
+<label class="chk"><input type="checkbox" name="terms"> قوانین و حریم خصوصی را می‌پذیرم</label><span class="err" data-e="terms"></span>
+<span class="err" data-e="__all__"></span>
+<button class="btn" style="width:100%;justify-content:center;margin-top:8px" type="submit">ثبت‌نام</button>
+<p class="ok" data-ok></p></form>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'shop/js/auth.js' %}"></script>{% endblock %}

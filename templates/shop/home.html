@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block content %}
+<main class="wrap">
+<div class="hero">
+<div><h1 id="h1">خانه‌ای که شبیه خودتان است</h1><p>سبک، فضا، رنگ و بودجه‌تان را بگویید تا پکی از محصولات هماهنگ و آماده‌ی خرید برایتان کنار هم بچینیم.</p>
+<a class="btn" href="#planner">پک مناسب من را پیدا کن</a></div>
+<div class="hero-art" aria-hidden="true"><i class="sun"></i><svg class="main" viewBox="0 0 64 64"><use href="#i-sofa"/></svg><span class="fl f1"><svg viewBox="0 0 64 64"><use href="#i-lamp"/></svg></span><span class="fl f2"><svg viewBox="0 0 64 64"><use href="#i-plant"/></svg></span><span class="fl f3"><svg viewBox="0 0 64 64"><use href="#i-vase"/></svg></span></div>
+</div>
+
+<section id="planner" style="padding-top:24px">
+<div class="sec-head"><div><h2>پیشنهاد پک متناسب با سلیقه شما</h2><p>گزینه‌ها را انتخاب کنید و دکمه نمایش پیشنهادها را بزنید.</p></div></div>
+<div class="planner">
+<div><h4>سبک دکوراسیون</h4><div class="chips">
+{% for value,label in styles %}<a class="chip" data-planner-link data-planner-key="style" data-planner-value="{{ value }}" href="?style={{ value }}{% if selected_room %}&room={{ selected_room|urlencode }}{% endif %}{% if selected_color %}&color={{ selected_color|urlencode }}{% endif %}{% if selected_category %}&cat={{ selected_category|urlencode }}{% endif %}&budget={{ budget }}" aria-pressed="{% if selected_style == value %}true{% else %}false{% endif %}">{{ label }}</a>{% endfor %}
+{% if selected_style %}<a class="chip" data-planner-link data-planner-key="style" data-planner-value="" href="?{% if selected_room %}room={{ selected_room|urlencode }}&{% endif %}{% if selected_color %}color={{ selected_color|urlencode }}&{% endif %}{% if selected_category %}cat={{ selected_category|urlencode }}&{% endif %}budget={{ budget }}">همه سبک‌ها</a>{% endif %}
+</div></div>
+<div><h4>فضای مورد نظر</h4><div class="chips">
+{% for value,label in rooms %}<a class="chip" data-planner-link data-planner-key="room" data-planner-value="{{ value }}" href="?{% if selected_style %}style={{ selected_style|urlencode }}&{% endif %}room={{ value }}{% if selected_color %}&color={{ selected_color|urlencode }}{% endif %}{% if selected_category %}&cat={{ selected_category|urlencode }}{% endif %}&budget={{ budget }}" aria-pressed="{% if selected_room == value %}true{% else %}false{% endif %}">{{ label }}</a>{% endfor %}
+{% if selected_room %}<a class="chip" data-planner-link data-planner-key="room" data-planner-value="" href="?{% if selected_style %}style={{ selected_style|urlencode }}&{% endif %}{% if selected_color %}color={{ selected_color|urlencode }}&{% endif %}{% if selected_category %}cat={{ selected_category|urlencode }}&{% endif %}budget={{ budget }}">همه فضاها</a>{% endif %}
+</div></div>
+<div><h4>رنگ‌های مورد علاقه</h4><div class="chips">
+{% for value,label,hex in colors %}<a class="chip" data-planner-link data-planner-key="color" data-planner-value="{{ value }}" href="?{% if selected_style %}style={{ selected_style|urlencode }}&{% endif %}{% if selected_room %}room={{ selected_room|urlencode }}&{% endif %}{% if selected_category %}cat={{ selected_category|urlencode }}&{% endif %}color={{ value }}&budget={{ budget }}" aria-pressed="{% if selected_color == value %}true{% else %}false{% endif %}"><span class="sw" style="background:{{ hex }}"></span>{{ label }}</a>{% endfor %}
+{% if selected_color %}<a class="chip" data-planner-link data-planner-key="color" data-planner-value="" href="?{% if selected_style %}style={{ selected_style|urlencode }}&{% endif %}{% if selected_room %}room={{ selected_room|urlencode }}&{% endif %}{% if selected_category %}cat={{ selected_category|urlencode }}&{% endif %}budget={{ budget }}">همه رنگ‌ها</a>{% endif %}
+</div></div>
+<div class="budget"><h4>بودجه خرید</h4><output id="budgetValue">{{ budget|toman }} تومان</output>
+<form method="get" data-planner-form>
+{% if selected_style %}<input type="hidden" name="style" value="{{ selected_style }}">{% endif %}
+{% if selected_room %}<input type="hidden" name="room" value="{{ selected_room }}">{% endif %}
+{% if selected_color %}<input type="hidden" name="color" value="{{ selected_color }}">{% endif %}
+{% if selected_category %}<input type="hidden" name="cat" value="{{ selected_category }}">{% endif %}
+<input type="range" name="budget" min="100000000" max="5000000000" step="10000000" value="{{ budget }}" aria-label="بودجه">
+<button class="btn" type="submit" style="margin-top:12px">نمایش پیشنهادها</button>
+</form>
+</div>
+</div>
+{% include "partials/planner_results.html" %}
+</section>
+
+<section id="packs">
+<div class="sec-head"><div><h2>پک‌های دکوراسیون</h2><p>مجموعه‌های هماهنگ با تخفیف خرید یکجا</p></div></div>
+<div class="rail packs" id="packRail">{% for item in pack_cards %}{% include "partials/pack_card.html" with item=item %}{% empty %}<p class="empty">در حال حاضر پکی برای نمایش وجود ندارد.</p>{% endfor %}</div>
+<div class="arrows" data-rail="packRail"><button type="button" aria-label="قبلی">‹</button><button type="button" aria-label="بعدی">›</button></div>
+</section>
+
+<section id="products">
+<div class="sec-head"><div><h2>محصولات</h2><p>بر اساس دسته‌بندی ببینید</p></div></div>
+<div class="chips" style="margin-bottom:18px">
+<a class="chip"
+   data-planner-link
+   data-planner-key="cat"
+   data-planner-value=""
+   href="?">
+   همه
+</a>
+{% for cat in categories %}<a class="chip"
+   data-planner-link
+   data-planner-key="cat"
+   data-planner-value="{{ cat }}"
+   href="?cat={{ cat|urlencode }}"
+   aria-pressed="{% if selected_category == cat %}true{% else %}false{% endif %}">
+   {{ cat }}
+</a>{% endfor %}
+</div>
+<div class="rail" id="prodRail">
+{% for product in products %}
+<article class="card"><div class="tile" style="background:{{ product.color|color_hex }}">
+{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<svg viewBox="0 0 64 64"><use href="#i-{{ product.icon }}"/></svg>{% endif %}
+<button class="heart {% if product.pk in boot_state.wish %}on{% endif %}"
+        data-w="{{ product.pk }}"
+        aria-label="علاقه‌مندی">
+    <svg viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>
+    </svg>
+</button>
+
+<span class="likes-count" data-likes-for="{{ product.pk }}">
+    {{ product.likes_count|default:0 }}
+</span>
+</div><div class="body"><h3>{{ product.name }}</h3><div class="meta">{{ product.get_style_display }} · {{ product.get_room_display }}</div><div class="meta">فروشنده: <a class="link" href="#sellers">{{ product.seller.name }}</a></div><div class="price">{{ product.price|toman }} <small>تومان</small></div><div class="row">{% if product.stock > 0 %}<button class="add" data-a="{{ product.pk }}">افزودن به سبد</button>{% else %}<span class="meta">ناموجود</span>{% endif %}<button type="button" class="link" data-c="{{ product.pk }}" data-cname="{{ product.name|escape }}">نظرات (<span data-comments-for="{{ product.pk }}">{{ product.comments_count|default:0|fa }}</span>)</button></div></div></article>
+{% empty %}<p class="empty">محصولی در این دسته‌بندی پیدا نشد.</p>{% endfor %}
+</div>
+<div class="arrows" data-rail="prodRail"><button type="button" aria-label="قبلی">‹</button><button type="button" aria-label="بعدی">›</button></div>
+</section>
+
+<section id="sellers">
+<div class="sec-head"><div><h2>فروشندگان</h2><p>تولیدکنندگان و گالری‌های همکار ما</p></div></div>
+<div class="rail" id="sellerRail">
+{% for seller in sellers %}<article class="card seller"><div class="av">{{ seller.name|first }}</div><h3>{{ seller.name }}</h3><div class="meta">{{ seller.city }}</div><div class="stats"><span>★ {{ seller.rating|fa }}</span><span>{{ seller.cnt|fa }} محصول</span></div><div class="meta">زمان ارسال: {{ seller.shipping_time }}</div></article>
+{% empty %}<p class="empty">فروشنده‌ای برای نمایش وجود ندارد.</p>{% endfor %}
+</div>
+<div class="arrows" data-rail="sellerRail"><button type="button" aria-label="قبلی">‹</button><button type="button" aria-label="بعدی">›</button></div>
+</section>
+</main>
+{% endblock %}
+{% block dialogs %}
+<dialog id="cdlg" aria-labelledby="cdTitle">
+<div class="cd-head"><h3 id="cdTitle">نظرات</h3><button type="button" class="ico-btn" id="cdClose" aria-label="بستن">✕</button></div>
+<div class="cd-list" id="cdList"></div>
+<form class="cd-form" id="cdForm" hidden>
+<textarea id="cdText" maxlength="1000" rows="3" placeholder="نظر خود را درباره این محصول بنویسید…" required></textarea>
+<button class="btn" type="submit">ثبت نظر</button>
+</form>
+<p class="note" id="cdLogin" hidden>برای ثبت نظر <a class="link" href="{% url 'accounts:auth' %}?next={{ request.path|urlencode }}">وارد شوید</a>.</p>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{% static 'shop/js/home.js' %}"></script>{% endblock %}

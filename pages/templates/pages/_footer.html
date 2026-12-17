@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="f-wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <div class="f-logo">خانه‌آرا</div>
+        <p class="f-about">فروش و خدمات دکوراسیون داخلی؛ خانه‌ای که شبیه خودتان است.</p>
+      </div>
+      <nav aria-label="راهنما">
+        <h4>راهنما</h4>
+        <ul>
+          <li><a href="{% url 'faq' %}">سوالات متداول</a></li>
+          <li><a href="{% url 'contact' %}">تماس با ما</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="شرکت">
+        <h4>خانه‌آرا</h4>
+        <ul>
+          <li><a href="{% url 'about' %}">درباره ما</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="قوانین">
+        <h4>قوانین</h4>
+        <ul>
+          <li><a href="{% url 'privacy' %}">حریم خصوصی</a></li>
+          <li><a href="{% url 'terms' %}">شرایط استفاده</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <span>© ۱۴۰۵ خانه‌آرا. همه حقوق محفوظ است.</span>
+      <button class="f-top" type="button" aria-label="بازگشت به بالا" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    </div>
+  </div>
+</footer>

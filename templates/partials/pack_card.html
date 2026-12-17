@@ -1,0 +1,15 @@
+{% load shop_extras %}
+<article class="card pack">
+<div class="tiles">
+{% for product in item.items %}<div class="tile" style="background:{{ product.color|color_hex }}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<svg viewBox="0 0 64 64"><use href="#i-{{ product.icon }}"/></svg>{% endif %}</div>{% endfor %}
+</div>
+<div class="body"><h3>{{ item.pack.name }}</h3><div class="meta">{{ item.pack.get_style_display }} · {{ item.pack.get_room_display }} · {{ item.all_items|length|fa }} قلم</div>
+<div class="price">{{ item.total|toman }} <small>تومان</small> <small style="text-decoration:line-through;margin-inline-start:6px">{{ item.raw_total|toman }}</small></div>
+<div class="row">{% if item.stock > 0 %}<button class="add" data-ak="{{ item.pack.pk }}">افزودن پک</button>{% else %}<span class="meta">ناموجود</span>{% endif %}</div>
+<details><summary class="link">جزئیات پک</summary>
+{% for product in item.all_items %}<div class="li"><div class="mini" style="background:{{ product.color|color_hex }}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<svg viewBox="0 0 64 64"><use href="#i-{{ product.icon }}"/></svg>{% endif %}</div><div class="grow"><div>{{ product.name }}</div><div class="meta">{{ product.seller.name }} · {{ product.seller.city }}</div></div><div>{{ product.price|toman }}</div></div>{% endfor %}
+<div class="meta" style="padding-top:12px;display:flex;justify-content:space-between"><span>جمع قیمت تکی</span><span>{{ item.raw_total|toman }} تومان</span></div>
+<div class="meta" style="display:flex;justify-content:space-between"><span>تخفیف پک ({{ item.pack.discount_percent|fa }}٪)</span><span>{{ item.discount|toman }} تومان</span></div>
+<div class="tot"><span>قیمت کل پک</span><span>{{ item.total|toman }} تومان</span></div>
+</details>
+</div></article>

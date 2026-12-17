@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<link rel="stylesheet" href="{% static 'shop/css/fontiran.css' %}">
+<link rel="stylesheet" href="{% static 'shop/css/dana-utilities.css' %}">
+<link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}خانه‌آرا | دکوراسیون داخلی{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+<link rel="icon" href="{% static 'shop/img/favicon.ico' %}" type="image/x-icon">
+<link rel="stylesheet" href="{% static 'pages/site.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header><div id="prog"></div><div class="wrap">
+<a class="logo" href="{% url 'shop:home' %}" style="color:inherit;text-decoration:none">خانه‌آرا</a>
+<nav><a href="{% url 'shop:home' %}#planner">پیشنهاد پک</a><a href="{% url 'shop:home' %}#packs">پک‌ها</a><a href="{% url 'shop:home' %}#products">محصولات</a><a href="{% url 'shop:home' %}#sellers">فروشندگان</a></nav>
+<button class="ico-btn header-sp" id="openWish" aria-label="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.500-7 10-7 10z"/></svg><span class="badge" id="wc">0</span></button>
+<button class="ico-btn" id="openCart" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span class="badge" id="cc">0</span></button>
+{% if user.is_authenticated %}
+<details class="umenu">
+    <summary class="btn login user-summary">
+
+        {% if user.profile_image %}
+            <img
+                src="{{ user.profile_image.url }}"
+                alt="تصویر پروفایل"
+                class="user-avatar"
+            >
+        {% endif %}
+
+        <span>سلام، {{ user.first_word }}</span>
+
+    </summary>
+
+    <div class="menu">
+        <a href="{% url 'shop:orders' %}">سفارش‌های من</a>
+
+        <a href="{% url 'accounts:account' %}">حساب من</a>
+
+        {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}">پنل مدیریت</a>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">خروج</button>
+        </form>
+    </div>
+</details>
+{% else %}
+<a class="btn login" id="loginBtn"
+   href="{% url 'accounts:auth' %}?next={{ request.path|urlencode }}">
+   ورود / ثبت‌نام
+</a>
+{% endif %}
+</div></header>
+
+{% if messages %}<div class="wrap flashes">{% for m in messages %}<div class="flash {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer><div class="wrap">خانه‌آرا — فروش و خدمات دکوراسیون داخلی</div></footer>
+
+{% block dialogs %}{% endblock %}
+<div class="toast" id="toast" role="status"></div>
+<div class="scrim" id="scrim"></div>
+{% include "partials/drawer.html" %}
+{% include "partials/sprite.html" %}
+{% include "pages/_footer.html" %}
+{{ boot_state|json_script:"state" }}
+<script src="{% static 'shop/js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+{% load shop_extras %}
+
+<div class="rail" id="prodRail">
+
+{% for product in products %}
+
+<article class="card">
+    <div class="tile" style="background:{{ product.color|color_hex }}">
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 alt="{{ product.name }}"
+                 loading="lazy">
+        {% else %}
+            <svg viewBox="0 0 64 64">
+                <use href="#i-{{ product.icon }}"/>
+            </svg>
+        {% endif %}
+
+        <button class="heart {% if product.pk in boot_state.wish %}on{% endif %}"
+                data-w="{{ product.pk }}"
+                aria-label="علاقه‌مندی">
+        <span class="meta likes-count">
+    ❤️ {{ product.likes_count|default:0 }}
+</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <div class="body">
+        <h3>{{ product.name }}</h3>
+
+        <div class="meta">
+            {{ product.get_style_display }} · {{ product.get_room_display }}
+        </div>
+
+        <div class="meta">
+            فروشنده:
+            <a class="link" href="#sellers">{{ product.seller.name }}</a>
+        </div>
+
+        <div class="price">
+            {{ product.price|toman }} <small>تومان</small>
+        </div>
+
+
+        <div class="row">
+            {% if product.stock > 0 %}
+                <button class="add" data-a="{{ product.pk }}">
+                    افزودن به سبد
+                </button>
+            {% else %}
+                <span class="meta">ناموجود</span>
+            {% endif %}
+            <button type="button" class="link" data-c="{{ product.pk }}" data-cname="{{ product.name|escape }}">نظرات (<span data-comments-for="{{ product.pk }}">{{ product.comments_count|default:0|fa }}</span>)</button>
+        </div>
+    </div>
+</article>
+
+{% empty %}
+
+<p class="empty">محصولی در این دسته‌بندی پیدا نشد.</p>
+
+{% endfor %}
+
+</div>
+
+<div class="arrows" data-rail="prodRail">
+    <button type="button" aria-label="قبلی">‹</button>
+    <button type="button" aria-label="بعدی">›</button>
+</div>

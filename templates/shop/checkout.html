@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}تکمیل خرید | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page">
+<a class="back" href="{% url 'shop:home' %}">‹ بازگشت به فروشگاه</a>
+<h1 class="ptitle">تکمیل خرید</h1>
+<form method="post" class="co" id="coForm" novalidate>{% csrf_token %}
+<div class="panel-col">
+  {% for e in form.non_field_errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+  <div class="panel">
+    <h2>نشانی تحویل</h2>
+    {% for a in addresses %}
+    <label class="opt"><input type="radio" name="address" value="{{ a.pk }}" {% if selected == a.pk|stringformat:"s" %}checked{% endif %}>
+      <span><b>{{ a.title|default:a.full_name }}</b> — {{ a.city }}<br><small class="meta">{{ a.street }} · {{ a.postal_code|fa }} · {{ a.full_name }} · {{ a.mobile|fa }}</small></span></label>
+    {% endfor %}
+    {% if addresses %}<label class="opt"><input type="radio" name="address" value="" {% if not selected %}checked{% endif %}><span>آدرس جدید</span></label>{% endif %}
+    <div id="newAddr">
+      <label class="field">نام گیرنده<input type="text" name="full_name" value="{{ form.full_name.value|default:'' }}"><span class="err">{{ form.full_name.errors.0 }}</span></label>
+      <label class="field">شماره موبایل<input type="tel" name="mobile" dir="ltr" placeholder="09123456789" value="{{ form.mobile.value|default:'' }}"><span class="err">{{ form.mobile.errors.0 }}</span></label>
+      <label class="field">شهر<input type="text" name="city" value="{{ form.city.value|default:'' }}"><span class="err">{{ form.city.errors.0 }}</span></label>
+      <label class="field">نشانی کامل<textarea name="street" rows="3">{{ form.street.value|default:'' }}</textarea><span class="err">{{ form.street.errors.0 }}</span></label>
+      <label class="field">کد پستی (۱۰ رقم)<input type="text" name="postal_code" dir="ltr" value="{{ form.postal_code.value|default:'' }}"><span class="err">{{ form.postal_code.errors.0 }}</span></label>
+      <label class="chk"><input type="checkbox" name="save_address" checked> ذخیره در آدرس‌های من</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>روش پرداخت</h2>
+    <label class="opt"><input type="radio" name="payment_method" value="online" {% if form.payment_method.value|default:'online' == 'online' %}checked{% endif %}><span><b>پرداخت آنلاین</b><br><small class="meta">پرداخت امن از طریق درگاه بانکی</small></span></label>
+    <label class="opt"><input type="radio" name="payment_method" value="cod" {% if form.payment_method.value == 'cod' %}checked{% endif %}><span><b>پرداخت در محل</b><br><small class="meta">هنگام تحویل کالا</small></span></label>
+    <span class="err">{{ form.payment_method.errors.0 }}</span>
+    <label class="field" style="margin-top:12px">توضیحات سفارش (اختیاری)<textarea name="note" rows="2" maxlength="500">{{ form.note.value|default:'' }}</textarea></label>
+  </div>
+</div>
+<aside class="panel summary">
+  <h2>خلاصه سفارش</h2>
+  {% for l in lines %}
+  <div class="li"><div class="grow"><div>{{ l.name }}{% if l.kind == 'k' %} <small class="meta">(پک)</small>{% endif %}</div><div class="meta">{{ l.qty|fa }} × {{ l.unit|toman }} تومان</div></div><div>{{ l.total|toman }}</div></div>
+  {% endfor %}
+  <div class="sum-row"><span>جمع اقلام</span><span>{{ totals.subtotal|toman }} تومان</span></div>
+  <div class="sum-row"><span>هزینه ارسال</span><span>{% if totals.shipping %}{{ totals.shipping|toman }} تومان{% else %}رایگان{% endif %}</span></div>
+  {% if totals.shipping %}<p class="meta">ارسال برای خریدهای بالای {{ free_over|toman }} تومان رایگان است.</p>{% endif %}
+  <div class="tot"><span>مبلغ قابل پرداخت</span><span>{{ totals.total|toman }} تومان</span></div>
+  <button class="btn" type="submit" style="width:100%;justify-content:center">ثبت سفارش</button>
+</aside>
+</form>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const box=document.getElementById("newAddr"),radios=document.querySelectorAll('input[name="address"]');
+  function sync(){const sel=document.querySelector('input[name="address"]:checked');box.hidden=!!(sel&&sel.value)}
+  radios.forEach(r=>r.addEventListener("change",sync));sync();
+})();
+</script>
+{% endblock %}

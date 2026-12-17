@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}درگاه آزمایشی | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page">
+<div class="authbox" style="text-align:center">
+<h1>درگاه پرداخت آزمایشی</h1>
+<p class="sub">این صفحه فقط برای توسعه است و پولی کسر نمی‌شود.</p>
+<p>سفارش <b>{{ payment.order.code }}</b></p>
+<div class="tot" style="justify-content:center;gap:12px"><span>مبلغ</span><span>{{ payment.amount|toman }} تومان</span></div>
+<div style="display:flex;gap:10px;justify-content:center">
+<a class="btn" href="{% url 'shop:pay_callback' %}?Authority={{ payment.authority }}&Status=OK">پرداخت موفق</a>
+<a class="btn ghost danger" href="{% url 'shop:pay_callback' %}?Authority={{ payment.authority }}&Status=NOK">انصراف / ناموفق</a>
+</div></div>
+</main>
+{% endblock %}

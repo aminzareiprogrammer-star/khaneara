@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}سفارش‌های من | خانه‌آرا{% endblock %}
+{% block content %}
+<main class="wrap page">
+<h1 class="ptitle">سفارش‌های من</h1>
+{% for o in orders %}
+<a class="panel orow" href="{% url 'shop:order_detail' o.code %}">
+  <div><b>{{ o.code }}</b><div class="meta">{{ o.created_at|jdate }} · {{ o.items.count|fa }} قلم</div></div>
+  <span class="status st-{{ o.status }}">{{ o.get_status_display }}</span>
+  <div class="price">{{ o.total|toman }} <small>تومان</small></div>
+</a>
+{% empty %}
+<p class="empty">هنوز سفارشی ثبت نکرده‌اید.</p>
+<p style="text-align:center"><a class="btn" href="{% url 'shop:home' %}">شروع خرید</a></p>
+{% endfor %}
+</main>
+{% endblock %}
